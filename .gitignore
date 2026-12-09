@@ -1,0 +1,6 @@
+# Xcode (el .xcodeproj se genera con `xcodegen generate`)
+*.xcodeproj
+xcuserdata/
+DerivedData/
+build/
+.DS_Store
