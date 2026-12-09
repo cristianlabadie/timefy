@@ -12,6 +12,8 @@ con 5 diseños que se eligen desde **Editar widget** (AppIntents):
 | Solo clima | ciudad, temperatura gigante, estado, máx/mín, % lluvia | la otra mitad, junto al reloj de Apple |
 
 Opciones extra: color (automático según el clima, blanco, naranja, cian, verde, rosa), 24 h / 12 h y °C / °F.
+Todos los diseños muestran la fecha. **Segundos en vivo** (opción "Segundos"): dígitos que corren cada segundo
+junto a la hora, una barra que se llena cada minuto, ambos o ninguno. Se animan solos, sin gastar recargas del widget.
 También funciona en tamaño mediano en la pantalla de inicio.
 
 El clima viene de **Open-Meteo** (gratis, sin API key ni cuenta de pago). El widget se recarga cada hora

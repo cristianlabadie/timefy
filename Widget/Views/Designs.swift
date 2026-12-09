@@ -9,11 +9,12 @@ struct ClassicView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(ClockFormat.shortDate(entry.date).uppercased())
-                .font(.system(size: 13, weight: .semibold, design: .rounded))
-                .foregroundStyle(accent)
-                .widgetAccentable()
-            BigTime(date: entry.date, use24h: entry.config.use24h, size: 58)
+            DateLine(date: entry.date, accent: accent)
+            BigTime(date: entry.minuteStart, use24h: entry.config.use24h, size: 54,
+                    seconds: entry.config.seconds.showsDigits)
+            if entry.config.seconds.showsBar {
+                SecondsBar(minuteStart: entry.minuteStart, accent: accent).padding(.top, 2)
+            }
             Spacer(minLength: 0)
             if let w = entry.weather {
                 HStack(spacing: 6) {
@@ -41,27 +42,39 @@ struct SplitView: View {
 
     var body: some View {
         HStack(spacing: 8) {
-            VStack(alignment: .leading, spacing: -14) {
-                Text(ClockFormat.hour(entry.date, use24h: entry.config.use24h))
-                Text(ClockFormat.minute(entry.date)).foregroundStyle(accent).widgetAccentable()
+            VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: -14) {
+                    Text(ClockFormat.hour(entry.date, use24h: entry.config.use24h))
+                    HStack(alignment: .firstTextBaseline, spacing: 3) {
+                        Text(ClockFormat.minute(entry.date)).foregroundStyle(accent).widgetAccentable()
+                        if entry.config.seconds.showsDigits {
+                            LiveSeconds(minuteStart: entry.minuteStart, size: 18)
+                        }
+                    }
+                }
+                .font(.system(size: 58, weight: .heavy, design: .rounded))
+                .monospacedDigit()
+                .minimumScaleFactor(0.5)
+                .lineLimit(1)
+                if entry.config.seconds.showsBar {
+                    SecondsBar(minuteStart: entry.minuteStart, accent: accent).frame(width: 60)
+                }
             }
-            .font(.system(size: 60, weight: .heavy, design: .rounded))
-            .monospacedDigit()
-            .minimumScaleFactor(0.5)
-            .lineLimit(1)
 
             Capsule().fill(.white.opacity(0.25)).frame(width: 2).padding(.vertical, 10)
 
             VStack(spacing: 4) {
+                DateLine(date: entry.date, accent: .secondary, size: 11)
                 if let w = entry.weather {
-                    WeatherIcon(code: w.code, isDay: w.isDay, size: 34)
+                    WeatherIcon(code: w.code, isDay: w.isDay, size: 32)
                     Text(temp(w.temperature))
                         .font(.system(size: 28, weight: .bold, design: .rounded))
                     Text(w.condition.shortDescription)
                         .font(.system(size: 10, weight: .medium))
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
-                        .lineLimit(2)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 } else {
                     Image(systemName: "location.slash").font(.title2).foregroundStyle(.secondary)
                 }
@@ -81,7 +94,11 @@ struct ForecastView: View {
     var body: some View {
         VStack(spacing: 6) {
             HStack(alignment: .center) {
-                BigTime(date: entry.date, use24h: entry.config.use24h, size: 40, accent: accent)
+                VStack(alignment: .leading, spacing: 0) {
+                    DateLine(date: entry.date, accent: accent, size: 11)
+                    BigTime(date: entry.minuteStart, use24h: entry.config.use24h, size: 36, accent: accent,
+                            seconds: entry.config.seconds.showsDigits)
+                }
                 Spacer(minLength: 4)
                 if let w = entry.weather {
                     VStack(spacing: 0) {
@@ -89,6 +106,9 @@ struct ForecastView: View {
                         Text(temp(w.temperature)).font(.system(size: 16, weight: .semibold, design: .rounded))
                     }
                 }
+            }
+            if entry.config.seconds.showsBar {
+                SecondsBar(minuteStart: entry.minuteStart, accent: accent)
             }
             Spacer(minLength: 0)
             if let w = entry.weather {
@@ -122,8 +142,13 @@ struct MinimalView: View {
 
     var body: some View {
         VStack(spacing: 2) {
+            DateLine(date: entry.date, accent: accent)
             Spacer(minLength: 0)
-            BigTime(date: entry.date, use24h: entry.config.use24h, size: 72, weight: .light, accent: accent)
+            BigTime(date: entry.minuteStart, use24h: entry.config.use24h, size: 66, weight: .light, accent: accent,
+                    seconds: entry.config.seconds.showsDigits)
+            if entry.config.seconds.showsBar {
+                SecondsBar(minuteStart: entry.minuteStart, accent: accent).padding(.horizontal, 8)
+            }
             Spacer(minLength: 0)
             if let w = entry.weather {
                 HStack(spacing: 5) {
@@ -148,15 +173,18 @@ struct WeatherOnlyView: View {
     var body: some View {
         if let w = entry.weather {
             VStack(alignment: .leading, spacing: 2) {
-                HStack {
-                    Text(w.city.isEmpty ? ClockFormat.weekday(entry.date) : w.city)
-                        .font(.system(size: 14, weight: .semibold, design: .rounded))
-                        .lineLimit(1)
+                HStack(alignment: .top) {
+                    VStack(alignment: .leading, spacing: 0) {
+                        DateLine(date: entry.date, accent: .secondary, size: 11)
+                        Text(w.city.isEmpty ? ClockFormat.weekday(entry.date) : w.city)
+                            .font(.system(size: 14, weight: .semibold, design: .rounded))
+                            .lineLimit(1)
+                    }
                     Spacer(minLength: 0)
                     WeatherIcon(code: w.code, isDay: w.isDay, size: 30)
                 }
                 Text(temp(w.temperature))
-                    .font(.system(size: 62, weight: .thin, design: .rounded))
+                    .font(.system(size: 56, weight: .thin, design: .rounded))
                     .foregroundStyle(accent)
                     .widgetAccentable()
                     .minimumScaleFactor(0.6)

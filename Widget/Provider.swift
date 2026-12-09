@@ -5,6 +5,9 @@ struct ClockWeatherEntry: TimelineEntry {
     let date: Date
     let weather: WeatherSnapshot?
     let config: ConfigurationIntent
+
+    /// Inicio del minuto de esta entrada: base para los segundos en vivo.
+    var minuteStart: Date { Calendar.current.dateInterval(of: .minute, for: date)?.start ?? date }
 }
 
 struct Provider: AppIntentTimelineProvider {

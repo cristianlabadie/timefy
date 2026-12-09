@@ -11,6 +11,9 @@ struct ConfigurationIntent: WidgetConfigurationIntent {
     @Parameter(title: "Color", default: .automatico)
     var accent: AccentTheme
 
+    @Parameter(title: "Segundos", default: .digitos)
+    var seconds: SecondsStyle
+
     @Parameter(title: "Formato 24 horas", default: true)
     var use24h: Bool
 
@@ -21,6 +24,7 @@ struct ConfigurationIntent: WidgetConfigurationIntent {
         Summary {
             \.$design
             \.$accent
+            \.$seconds
             \.$use24h
             \.$fahrenheit
         }

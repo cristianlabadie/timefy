@@ -35,3 +35,19 @@ enum AccentTheme: String, AppEnum, CaseIterable {
         }
     }
 }
+
+/// Cómo se muestran los segundos (se actualizan solos cada segundo, como el reloj de Apple).
+enum SecondsStyle: String, AppEnum, CaseIterable {
+    case ninguno, digitos, barra, ambos
+
+    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Segundos"
+    static var caseDisplayRepresentations: [SecondsStyle: DisplayRepresentation] = [
+        .ninguno: "Sin segundos",
+        .digitos: DisplayRepresentation(title: "Dígitos", subtitle: "Los segundos corren junto a la hora"),
+        .barra:   DisplayRepresentation(title: "Barra", subtitle: "Una barra que se llena cada minuto"),
+        .ambos:   "Dígitos y barra",
+    ]
+
+    var showsDigits: Bool { self == .digitos || self == .ambos }
+    var showsBar: Bool { self == .barra || self == .ambos }
+}
